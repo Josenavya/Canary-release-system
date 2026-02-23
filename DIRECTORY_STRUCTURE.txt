@@ -1,0 +1,306 @@
+CANARY RELEASE SYSTEM - DIRECTORY STRUCTURE
+==========================================
+
+Canary/
+│
+├── 📄 Configuration Files
+│   ├── .env                          # Environment variables (configured)
+│   ├── .env.example                  # Environment template
+│   ├── .gitignore                    # Git ignore rules
+│   └── package.json                  # Backend dependencies & scripts
+│
+├── 📚 Documentation
+│   ├── START_HERE.md                 # Main entry point - READ THIS FIRST! ⭐
+│   ├── QUICK_START.md                # Quick start guide
+│   ├── INSTALLATION.md               # Installation instructions
+│   ├── README.md                     # Complete documentation
+│   ├── ARCHITECTURE.md               # System architecture
+│   ├── PROJECT_SUMMARY.md            # Project overview
+│   ├── FEATURES.md                   # Feature checklist
+│   └── DIRECTORY_STRUCTURE.txt       # This file
+│
+├── 🧪 Testing Scripts
+│   ├── test-deployment.sh            # Bash test script (Linux/Mac)
+│   └── test-deployment.bat           # Batch test script (Windows)
+│
+├── 🔧 Backend (Node.js/Express)
+│   ├── server.js                     # Main server entry point
+│   │
+│   ├── 📦 models/
+│   │   ├── Deployment.js             # Deployment data model
+│   │   └── Alert.js                  # Alert data model
+│   │
+│   ├── ⚙️ services/
+│   │   ├── deploymentService.js      # Deployment business logic
+│   │   ├── metricsService.js         # Metrics collection & analysis
+│   │   ├── alertService.js           # Alert management
+│   │   └── websocketService.js       # WebSocket communication
+│   │
+│   └── 🛣️ routes/
+│       ├── deploymentRoutes.js       # Deployment API endpoints
+│       ├── metricsRoutes.js          # Metrics API endpoints
+│       └── alertRoutes.js            # Alert API endpoints
+│
+└── 🎨 Frontend (React)
+    ├── package.json                  # Frontend dependencies
+    │
+    ├── public/                       # Static files (auto-generated)
+    │   ├── index.html
+    │   ├── favicon.ico
+    │   └── manifest.json
+    │
+    └── src/
+        ├── App.js                    # Main application component
+        ├── App.css                   # Global styles
+        ├── index.js                  # React entry point
+        ├── index.css                 # Base styles
+        │
+        ├── 🧩 components/
+        │   ├── Dashboard.js          # Main dashboard view
+        │   ├── Dashboard.css         # Dashboard styles
+        │   ├── DeploymentList.js     # Deployment table view
+        │   ├── DeploymentList.css    # Deployment list styles
+        │   ├── CreateDeployment.js   # Deployment creation form
+        │   ├── CreateDeployment.css  # Form styles
+        │   ├── AlertPanel.js         # Alert management panel
+        │   ├── AlertPanel.css        # Alert panel styles
+        │   ├── DeploymentCard.js     # Individual deployment card
+        │   ├── DeploymentCard.css    # Card styles
+        │   ├── AlertSummary.js       # Alert summary widget
+        │   ├── AlertSummary.css      # Summary styles
+        │   ├── MetricsChart.js       # Real-time metrics chart
+        │   └── MetricsChart.css      # Chart styles
+        │
+        ├── 🔌 services/
+        │   └── api.js                # API client (Axios)
+        │
+        └── 🪝 hooks/
+            └── useWebSocket.js       # WebSocket custom hook
+
+
+FILE COUNT SUMMARY
+==================
+Backend Files:       12 files
+Frontend Files:      21 files
+Documentation:        8 files
+Test Scripts:         2 files
+Configuration:        4 files
+Total Project Files: 47 files
+
+
+COMPONENT BREAKDOWN
+===================
+
+Backend Services:
+├── Deployment Service (deploymentService.js)
+│   ├── createDeployment()
+│   ├── startDeployment()
+│   ├── validateDeployment()
+│   ├── rollbackDeployment()
+│   ├── completeDeployment()
+│   └── getDeployment()
+│
+├── Metrics Service (metricsService.js)
+│   ├── recordMetric()
+│   ├── getMetricsByDeployment()
+│   ├── getLatestMetric()
+│   ├── getAggregatedMetrics()
+│   └── generateSimulatedMetric()
+│
+├── Alert Service (alertService.js)
+│   ├── createAlert()
+│   ├── getAlerts()
+│   ├── acknowledgeAlert()
+│   └── clearOldAlerts()
+│
+└── WebSocket Service (websocketService.js)
+    ├── initialize()
+    ├── broadcast()
+    ├── send()
+    └── handleMessage()
+
+
+API Endpoints:
+==============
+
+Deployment Routes (/api/deployments)
+├── POST   /                      Create deployment
+├── GET    /                      Get all deployments
+├── GET    /active                Get active deployments
+├── GET    /:id                   Get specific deployment
+├── POST   /:id/start             Start deployment
+├── POST   /:id/rollback          Rollback deployment
+├── POST   /:id/complete          Complete deployment
+└── DELETE /:id                   Delete deployment
+
+Metrics Routes (/api/metrics)
+├── POST   /                      Record metric
+├── GET    /deployment/:id        Get deployment metrics
+├── GET    /deployment/:id/latest Get latest metric
+├── GET    /deployment/:id/aggregated  Get aggregated
+└── POST   /simulate              Simulate metrics
+
+Alert Routes (/api/alerts)
+├── GET    /                      Get all alerts
+├── GET    /deployment/:id        Get deployment alerts
+├── GET    /severity/:severity    Get alerts by severity
+├── GET    /unacknowledged        Get unacknowledged
+├── POST   /:id/acknowledge       Acknowledge alert
+├── POST   /deployment/:id/acknowledge-all  Acknowledge all
+└── DELETE /old                   Delete old alerts
+
+
+React Components:
+=================
+
+App (Main Container)
+├── Dashboard
+│   ├── Stats Grid (4 stat cards)
+│   ├── Alert Summary
+│   ├── Active Deployments (DeploymentCard x N)
+│   ├── Metrics Chart (Recharts)
+│   └── Recent Deployments List
+│
+├── DeploymentList
+│   ├── Filter Buttons
+│   └── Deployment Table
+│       └── Action Buttons
+│
+├── CreateDeployment
+│   └── Deployment Form
+│       ├── Text Inputs
+│       ├── Dropdowns
+│       ├── Number Inputs
+│       └── Submit Button
+│
+└── AlertPanel
+    ├── Filter Buttons
+    └── Alert Cards
+        └── Acknowledge Buttons
+
+
+WebSocket Events:
+=================
+
+Server → Client:
+├── CONNECTED                 Initial connection
+├── DEPLOYMENT_CREATED        New deployment
+├── DEPLOYMENT_STARTED        Started
+├── DEPLOYMENT_COMPLETED      Completed
+├── DEPLOYMENT_ROLLED_BACK    Rolled back
+├── TRAFFIC_UPDATED          Traffic changed
+├── VALIDATION_STARTED       Validation began
+├── ALERT_CREATED            New alert
+├── ALERTS_ACKNOWLEDGED      Alerts ack'd
+├── METRIC_RECORDED          New metric
+└── PONG                     Heartbeat response
+
+Client → Server:
+└── PING                     Heartbeat
+
+
+KEY DIRECTORIES TO KNOW
+========================
+
+To modify backend logic:
+→ backend/services/
+
+To add API endpoints:
+→ backend/routes/
+
+To change UI components:
+→ frontend/src/components/
+
+To modify styles:
+→ *.css files in components/
+
+To adjust configuration:
+→ .env file
+
+
+QUICK NAVIGATION
+================
+
+Want to...                          Go to...
+├── Start the app                → npm run dev
+├── Understand architecture      → ARCHITECTURE.md
+├── See all features             → FEATURES.md
+├── Quick setup guide            → QUICK_START.md
+├── Detailed setup               → INSTALLATION.md
+├── API documentation            → README.md
+├── Project overview             → PROJECT_SUMMARY.md
+├── Configure settings           → .env
+├── Modify validation logic      → backend/services/deploymentService.js
+├── Change UI appearance         → frontend/src/components/*.css
+├── Add new component            → frontend/src/components/
+├── Modify API endpoints         → backend/routes/
+└── Test the system              → test-deployment.bat/sh
+
+
+TECHNOLOGY STACK
+================
+
+Backend:
+├── Runtime: Node.js
+├── Framework: Express.js
+├── WebSocket: ws
+├── Utils: uuid, dotenv, axios
+└── Dev Tools: nodemon, concurrently
+
+Frontend:
+├── Library: React 18
+├── HTTP Client: Axios
+├── Charts: Recharts
+├── WebSocket: Native API
+└── Build: Create React App
+
+
+PORT USAGE
+==========
+
+Port 5000 → Backend API Server
+Port 5000 → WebSocket Server (same port)
+Port 3000 → Frontend Development Server
+
+
+DEPLOYMENT WORKFLOW
+===================
+
+1. User creates deployment (Frontend)
+2. POST /api/deployments (Backend)
+3. Deployment stored in memory
+4. User starts deployment
+5. POST /api/deployments/:id/start
+6. Validation interval begins (30s)
+7. Metrics are checked
+8. If healthy → Traffic increases +10%
+9. If unhealthy → Automatic rollback
+10. Repeat until 100% or rollback
+11. WebSocket broadcasts all events
+12. Frontend auto-updates in real-time
+
+
+IMPORTANT FILES
+===============
+
+⭐ START_HERE.md              - Read this first!
+⭐ .env                       - Configuration
+⭐ backend/server.js          - Backend entry
+⭐ frontend/src/App.js        - Frontend entry
+⭐ backend/services/deploymentService.js - Core logic
+
+
+NEXT STEPS
+==========
+
+1. Read START_HERE.md
+2. Run: npm run dev
+3. Open: http://localhost:3000
+4. Create your first deployment!
+
+
+==========================================
+Project Structure Generated
+Total: 47 files across 12 directories
+Ready to deploy! 🚀
+==========================================
